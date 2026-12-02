@@ -51,6 +51,18 @@ def _is_cmb_session_expired(chat_id: int) -> bool:
     return elapsed > _CMB_SESSION_TTL
 
 
+def _prune_expired_sessions() -> None:
+    """Drop sessions that were abandoned, so the dict cannot grow forever."""
+    now = time.time()
+    stale = [
+        chat_id
+        for chat_id, session in _cmb_sessions.items()
+        if now - session.get("last_activity", 0) > _CMB_SESSION_TTL
+    ]
+    for chat_id in stale:
+        _cmb_sessions.pop(chat_id, None)
+
+
 def _build_picker():
     sb = SmartButtons()
     sb.button("📥 Mail Pass", callback_data="cmbfmt:mailpass")
@@ -84,6 +96,7 @@ async def cmb_handler(event, bot):
         await send_message(chat_id, "**❌ Please Provide Keyword After The Command**")
         return
 
+    _prune_expired_sessions()
     _cmb_sessions[chat_id] = {"keyword": keyword, "last_activity": time.time()}
 
     msg = await send_message(chat_id, "**🔍 Please Choose Output Format 📥**")
@@ -101,7 +114,9 @@ async def cmb_handler(event, bot):
 @ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^cmbfmt:")))
 async def cmb_format_cb(event):
     chat_id = event.chat_id
-    # Refresh activity on user interaction
+    # The session must be validated *before* the activity timestamp is
+    # refreshed, otherwise an expired session would be revived by the click.
+    was_expired = _is_cmb_session_expired(chat_id)
     if chat_id in _cmb_sessions:
         _cmb_sessions[chat_id]["last_activity"] = time.time()
     fmt_key = event.data.decode().split(":", 1)[1]
@@ -115,7 +130,7 @@ async def cmb_format_cb(event):
         await event.edit("**❌ Unknown Format**")
         return
 
-    if session is None:
+    if session is None or was_expired:
         await event.edit("**❌ Session Expired — Run The Command Again**")
         return
 

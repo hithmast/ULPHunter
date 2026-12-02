@@ -57,6 +57,20 @@ def _is_extract_session_expired(chat_id: int) -> bool:
     return elapsed > _EXTRACT_SESSION_TTL
 
 
+def _prune_expired_sessions() -> None:
+    """Drop sessions that were abandoned, so the dict cannot grow forever."""
+    now = time.time()
+    stale = [
+        chat_id
+        for chat_id, session in _pending_sessions.items()
+        if now - session.get("last_activity", 0) > _EXTRACT_SESSION_TTL
+    ]
+    for chat_id in stale:
+        session = _pending_sessions.pop(chat_id, None)
+        if session and session.get("file_path"):
+            clean_download(session["file_path"])
+
+
 def _build_format_picker() -> object:
     sb = SmartButtons()
     sb.button("📥 Mail Pass", callback_data="exfmt:mailpass")
@@ -192,6 +206,7 @@ async def extract_command_handler(event, bot):
         )
         return
 
+    _prune_expired_sessions()
     _pending_sessions[chat_id] = {
         "keyword": keyword,
         "file_path": replied_file_path,
@@ -213,7 +228,9 @@ async def extract_command_handler(event, bot):
 @ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^exfmt:")))
 async def extract_format_callback(event):
     chat_id = event.chat_id
-    # Refresh activity on user interaction
+    # The session must be validated *before* the activity timestamp is
+    # refreshed, otherwise an expired session would be revived by the click.
+    was_expired = _is_extract_session_expired(chat_id)
     if chat_id in _pending_sessions:
         _pending_sessions[chat_id]["last_activity"] = time.time()
     raw_data = event.data.decode("utf-8", errors="replace")
@@ -230,7 +247,7 @@ async def extract_format_callback(event):
         await event.edit("**❌ Unknown Format Selected**")
         return
 
-    if session is None:
+    if session is None or was_expired:
         await event.edit("**❌ Session Expired — Please Run The Command Again**")
         return
 

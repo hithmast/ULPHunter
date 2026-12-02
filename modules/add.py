@@ -31,6 +31,18 @@ def _is_session_expired(chat_id: int) -> bool:
     return elapsed > _ADD_SESSION_TTL
 
 
+def _prune_expired_sessions() -> None:
+    """Drop sessions that were abandoned, so the dict cannot grow forever."""
+    now = time.time()
+    stale = [
+        chat_id
+        for chat_id, session in _add_sessions.items()
+        if now - session.get("last_activity", 0) > _ADD_SESSION_TTL
+    ]
+    for chat_id in stale:
+        _add_sessions.pop(chat_id, None)
+
+
 def _is_authorized(user_id: int) -> bool:
     return user_id in _AUTHORIZED_IDS
 
@@ -55,6 +67,7 @@ async def add_command_handler(event, bot):
 
     amount = int(raw)
 
+    _prune_expired_sessions()
     _add_sessions[chat_id] = {
         "expected": amount,
         "received": [],
