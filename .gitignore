@@ -1,0 +1,33 @@
+# --- Secrets and credentials (never commit these) ---
+config.py
+*.pem
+*.key
+*.session
+*.session-journal
+.env
+.env.*
+!.env.example
+
+# --- Runtime data ---
+data/*.txt
+!data/.gitkeep
+downloads/
+logs/
+*.log
+bot.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.envrc
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

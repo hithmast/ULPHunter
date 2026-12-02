@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ItsMrULPBot"
+version = "1.0.0"
+description = "A powerful async Telegram bot for searching, extracting and processing ULP databases"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "hithmast", email = "hithmast@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "hithmast", email = "hithmast@users.noreply.github.com" }
+]
+keywords = [
+    "telegram",
+    "telethon",
+    "bot",
+    "ulp",
+    "combo",
+    "logs",
+    "search",
+    "ripgrep",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "telethon>=1.34",
+    "uvloop>=0.19; platform_system != 'Windows'",
+    "cryptg>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/hithmast"
+Repository = "https://github.com/hithmast/ItsMrULPBot"
+Documentation = "https://github.com/hithmast/ItsMrULPBot#readme"
+"Bug Tracker" = "https://github.com/hithmast/ItsMrULPBot/issues"
+"Updates Channel" = "https://t.me/LegioNLeakeRs"
+
+[project.scripts]
+ItsMrULPBot = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "modules*", "helpers*", "utils*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md"]
