@@ -1,4 +1,4 @@
-"""Entry point for ItsMrULPBot.
+"""Entry point for ULPHunter.
 
 Maintained by hithmast (Ali Emara) - https://github.com/hithmast
 """
@@ -16,7 +16,7 @@ except ImportError:  # pragma: no cover - depends on the platform
     pass
 
 from helpers.logger import LOGGER
-from bot import ItsMrULPBot, start_bot
+from bot import ULPHunter, start_bot
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -60,9 +60,9 @@ def ensure_directories() -> None:
 async def run_bot():
     await start_bot()
     load_handlers()
-    me = await ItsMrULPBot.get_me()
+    me = await ULPHunter.get_me()
     LOGGER.info(f"Bot Successfully Started! (@{me.username} | id={me.id})")
-    await ItsMrULPBot.run_until_disconnected()
+    await ULPHunter.run_until_disconnected()
 
 
 def main() -> None:

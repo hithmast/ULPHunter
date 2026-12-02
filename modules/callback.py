@@ -3,7 +3,7 @@ import re
 from telethon import events
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import LOGGER, SmartButtons, build_about_text, new_task
 
 prefixes = "".join(re.escape(p) for p in config.COMMAND_PREFIXES)
@@ -23,7 +23,7 @@ def build_start_markup():
     return sb.build_menu(b_cols=2, h_cols=1)
 
 
-@ItsMrULPBot.on(
+@ULPHunter.on(
     events.CallbackQuery(data=re.compile(rb"^(about|policy|main_menu|back_to_start)$"))
 )
 @new_task

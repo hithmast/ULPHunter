@@ -1,4 +1,4 @@
-# Fix Plan - ItsMrULPBot
+# Fix Plan - ULPHunter
 
 > **All planned work is finished.** The authoritative status, the reasoning and
 > the verification results live in [`audit-summary.md`](audit-summary.md).

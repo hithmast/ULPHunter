@@ -8,7 +8,7 @@ from telethon import events
 from telethon.tl.types import Message
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import (
     LOGGER,
     SmartButtons,
@@ -171,7 +171,7 @@ async def _do_extraction(
     clean_download(file_path)
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=_extract_cmd))
+@ULPHunter.on(events.NewMessage(pattern=_extract_cmd))
 @new_task
 async def extract_command_handler(event, bot):
     chat_id = event.chat_id
@@ -225,7 +225,7 @@ async def extract_command_handler(event, bot):
         )
 
 
-@ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^exfmt:")))
+@ULPHunter.on(events.CallbackQuery(data=re.compile(rb"^exfmt:")))
 async def extract_format_callback(event):
     chat_id = event.chat_id
     # The session must be validated *before* the activity timestamp is

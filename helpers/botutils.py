@@ -16,12 +16,12 @@ def _get_client():
     """Return the shared TelegramClient.
 
     The import is intentionally lazy: `bot.py` imports this package, so a
-    module level `from bot import ItsMrULPBot` would create a circular import
+    module level `from bot import ULPHunter` would create a circular import
     whenever `bot` is imported before `helpers` (for example `import bot`).
     """
-    from bot import ItsMrULPBot
+    from bot import ULPHunter
 
-    return ItsMrULPBot
+    return ULPHunter
 
 
 async def send_message(

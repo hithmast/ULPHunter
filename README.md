@@ -1,6 +1,6 @@
 <div align="center">
 
-# ItsMrULPBot ⚙️
+# ULPHunter ⚙️
 
 **Telegram ULP toolkit** — search, extract and process text databases with a
 fully asynchronous [Telethon](https://docs.telethon.dev) bot powered by
@@ -14,7 +14,7 @@ fully asynchronous [Telethon](https://docs.telethon.dev) bot powered by
 
 ## 👋 About
 
-`ItsMrULPBot` keeps a folder of `.txt` databases on the server and lets you
+`ULPHunter` keeps a folder of `.txt` databases on the server and lets you
 query it from Telegram:
 
 - **`/ulp`** – ripgrep the whole datastore for a keyword and return the matching
@@ -80,8 +80,8 @@ sudo install -m 0755 /tmp/ripgrep-14.1.1-aarch64-unknown-linux-gnu/rg /usr/local
 ## 🚀 Installation
 
 ```bash
-git clone https://github.com/hithmast/ItsMrULPBot.git
-cd ItsMrULPBot
+git clone https://github.com/hithmast/ULPHunter.git
+cd ULPHunter
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -111,16 +111,16 @@ environment, which is what the systemd unit below does:
 ## 🖥️ VPS deployment (systemd)
 
 ```ini
-# /etc/systemd/system/itsmrulpbot.service
+# /etc/systemd/system/ulphunter.service
 [Unit]
-Description=ItsMrULPBot Telegram bot
+Description=ULPHunter Telegram bot
 After=network-online.target
 
 [Service]
 Type=simple
 User=ec2-user
-WorkingDirectory=/home/ec2-user/ItsMrULPBot
-ExecStart=/home/ec2-user/ItsMrULPBot/.venv/bin/python main.py
+WorkingDirectory=/home/ec2-user/ULPHunter
+ExecStart=/home/ec2-user/ULPHunter/.venv/bin/python main.py
 Restart=always
 RestartSec=10
 
@@ -130,14 +130,14 @@ WantedBy=multi-user.target
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now itsmrulpbot
-sudo journalctl -u itsmrulpbot -f
+sudo systemctl enable --now ulphunter
+sudo journalctl -u ulphunter -f
 ```
 
 ## 🗂️ Project layout
 
 ```
-ItsMrULPBot/
+ULPHunter/
 ├── main.py            # entry point: starts the client, loads handlers
 ├── bot.py             # shared Telethon client
 ├── config.py          # runtime configuration (git-ignored)
@@ -164,7 +164,7 @@ ItsMrULPBot/
 ## 📜 Credits & license
 
 Originally created by **Abir Arafat Chawdhury** ([@abirxdhack](https://github.com/abirxdhack))
-as [ItsMrULPBot](https://github.com/abirxdhack/ItsMrULPBot). This fork is
+as [ULPHunter](https://github.com/abirxdhack/ItsMrULPBot). This fork is
 maintained, rebranded and hardened by **hithmast**
 ([Ali Emara](https://github.com/hithmast)).
 

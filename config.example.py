@@ -1,4 +1,4 @@
-"""Template configuration for ItsMrULPBot.
+"""Template configuration for ULPHunter.
 
 Copy this file to `config.py` and fill in your own values, or export the same
 names as environment variables (the runtime reads `config.py` first and lets
@@ -36,7 +36,7 @@ API_HASH = _env("API_HASH", "YOUR_API_HASH")
 BOT_TOKEN = _env("BOT_TOKEN", "YOUR_BOT_TOKEN")
 
 # --- Project identity ---
-PROJECT_NAME = "ItsMrULPBot"
+PROJECT_NAME = "ULPHunter"
 VERSION = "1.0.0"
 DESCRIPTION = "Telegram ULP toolkit - search, extract and process text databases"
 
@@ -44,7 +44,7 @@ CREATOR_NAME = "hithmast"
 CREATOR_DISPLAY_NAME = "Ali Emara (hithmast)"
 CREATOR_HANDLE = "@hithmast"
 CREATOR_URL = "https://github.com/hithmast"
-REPO_URL = "https://github.com/hithmast/ItsMrULPBot"
+REPO_URL = "https://github.com/hithmast/ULPHunter"
 
 UPDATE_CHANNEL_URL = _env("UPDATE_CHANNEL_URL", "t.me/YourUpdatesChannel")
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from telethon import events
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import (
     LOGGER,
     build_source_markup,
@@ -29,7 +29,7 @@ def build_channel_button():
     return build_source_markup()
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=ulp_pattern))
+@ULPHunter.on(events.NewMessage(pattern=ulp_pattern))
 @new_task
 async def ulp_handler(event, bot):
     keyword = get_args_str(event).strip()

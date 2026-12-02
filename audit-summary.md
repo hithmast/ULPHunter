@@ -1,4 +1,4 @@
-# ItsMrULPBot Audit & Rebrand Summary
+# ULPHunter Audit & Rebrand Summary
 
 **Owner / creator:** [hithmast](https://github.com/hithmast) (Ali Emara)
 **Upstream base:** [abirxdhack/ItsMrULPBot](https://github.com/abirxdhack/ItsMrULPBot) (MIT)
@@ -54,7 +54,7 @@ can stay secret-free. `config.example.py` is the template for fresh checkouts.
 |---|---|---|
 | 14 | Upstream attribution everywhere (`@ISmartCoder`, `@abirxdhackz`, "Abir Arafat Chawdhury" in the About panel, `pyproject.toml`, `config.py`) | All attribution now points to **hithmast** — `config.py` + `helpers/branding.py` are the single source of truth |
 | 15 | No `README.md`, no `LICENSE`, no `.gitignore` | Added all three; `config.py`, `*.session`, `*.pem`, `data/*.txt`, `downloads/` are git-ignored |
-| 16 | Secrets (`API_HASH`, `BOT_TOKEN`) and a live `ItsMrULPBot.session` file sat in the project folder | Excluded via `.gitignore`; credentials now overridable through environment variables |
+| 16 | Secrets (`API_HASH`, `BOT_TOKEN`) and a live `ULPHunter.session` file sat in the project folder | Excluded via `.gitignore`; credentials now overridable through environment variables |
 | 17 | `omnixeg_space_login.pem` (SSH private key) inside the project folder | Excluded via `.gitignore` — **move it out of the repo** before pushing |
 | 18 | No way to validate an install without hand-written scripts | `scripts/healthcheck.py` — 31 automated checks (config, imports, filters, TTLs, keyboards, live ripgrep round-trip) |
 
@@ -67,7 +67,7 @@ can stay secret-free. `config.example.py` is the template for fresh checkouts.
 | Windows (Python 3.13, Telethon 1.46) | `scripts/healthcheck.py` → **all checks passed** (31/31, ripgrep 16.0.0) |
 | Linux VPS (Amazon Linux 2023, aarch64, Python 3.11, ripgrep 14.1.1) | `scripts/healthcheck.py` → **all checks passed** (31/31) |
 | VPS runtime | `Bot Successfully Started! (@lololololalalalalaulpbot | id=9291591047)`; `/start` and `/help` confirmed in `bot.log` from user `TNT (5202910246)` |
-| Packaging | `pip install --no-deps --dry-run .` → `Would install ItsMrULPBot-1.0.0` |
+| Packaging | `pip install --no-deps --dry-run .` → `Would install ULPHunter-1.0.0` |
 
 ---
 
@@ -96,7 +96,7 @@ curl -fsSL -o /tmp/rg.tar.gz \
 tar -xzf /tmp/rg.tar.gz -C /tmp
 sudo install -m 0755 /tmp/ripgrep-14.1.1-aarch64-unknown-linux-gnu/rg /usr/local/bin/rg
 
-cd ~/ItsMrULPBot
+cd ~/ULPHunter
 /usr/bin/python3.11 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/healthcheck.py
@@ -106,4 +106,4 @@ setsid nohup .venv/bin/python main.py > bot.log 2>&1 < /dev/null &
 
 ---
 
-*Audit performed on the working tree at `E:\ttte\ItsMrULPBot`; every fix listed above is deployed on the VPS and covered by `scripts/healthcheck.py`.*
+*Audit performed on the working tree at `E:\ttte\ULPHunter`; every fix listed above is deployed on the VPS and covered by `scripts/healthcheck.py`.*

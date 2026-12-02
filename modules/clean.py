@@ -8,7 +8,7 @@ from typing import Dict, List
 from telethon import Button, events
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import LOGGER, edit_message, new_task, send_message
 
 prefixes = "".join(re.escape(p) for p in config.COMMAND_PREFIXES)
@@ -116,7 +116,7 @@ def _clean_buttons():
     ]
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=_files_pattern))
+@ULPHunter.on(events.NewMessage(pattern=_files_pattern))
 @new_task
 async def files_handler(event, bot):
     sender = await event.get_sender()
@@ -134,12 +134,12 @@ async def files_handler(event, bot):
     if not msg:
         return
     btns = _nav_buttons(0, total, chat_id)
-    await ItsMrULPBot.edit_message(
+    await ULPHunter.edit_message(
         chat_id, msg.id, _page_text(files, 0), parse_mode="markdown", buttons=btns
     )
 
 
-@ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^dbpg:")))
+@ULPHunter.on(events.CallbackQuery(data=re.compile(rb"^dbpg:")))
 async def files_nav_cb(event):
     sender = await event.get_sender()
     if not _auth(sender.id):
@@ -162,12 +162,12 @@ async def files_nav_cb(event):
     page = max(0, min(page, total - 1))
     btns = _nav_buttons(page, total, chat_id)
     msg_id = event.query.msg_id
-    await ItsMrULPBot.edit_message(
+    await ULPHunter.edit_message(
         chat_id, msg_id, _page_text(files, page), parse_mode="markdown", buttons=btns
     )
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=_clean_pattern))
+@ULPHunter.on(events.NewMessage(pattern=_clean_pattern))
 @new_task
 async def clean_handler(event, bot):
     sender = await event.get_sender()
@@ -199,12 +199,12 @@ async def clean_handler(event, bot):
         "**━━━━━━━━━━━━━━━━**\n"
         "**👁 Navigate These Buttons For Next ✅**"
     )
-    await ItsMrULPBot.edit_message(
+    await ULPHunter.edit_message(
         chat_id, msg.id, text, parse_mode="markdown", buttons=_clean_buttons()
     )
 
 
-@ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^dbclean:")))
+@ULPHunter.on(events.CallbackQuery(data=re.compile(rb"^dbclean:")))
 async def clean_action_cb(event):
     sender = await event.get_sender()
     if not _auth(sender.id):
@@ -216,7 +216,7 @@ async def clean_action_cb(event):
     chat_id = event.chat_id
 
     if target == "data":
-        await ItsMrULPBot.edit_message(
+        await ULPHunter.edit_message(
             chat_id,
             msg_id,
             "**Cleaning Up Database Files...📄**",
@@ -225,7 +225,7 @@ async def clean_action_cb(event):
         )
         files = await loop.run_in_executor(None, _data_files)
         if not files:
-            await ItsMrULPBot.edit_message(
+            await ULPHunter.edit_message(
                 chat_id,
                 msg_id,
                 "**Sorry Files To Clean Not Found ❌**",
@@ -251,12 +251,12 @@ async def clean_action_cb(event):
             if failed == 0
             else "**Sorry Files To Clean Not Found ❌**"
         )
-        await ItsMrULPBot.edit_message(
+        await ULPHunter.edit_message(
             chat_id, msg_id, result, parse_mode="markdown", buttons=None
         )
 
     elif target == "downloads":
-        await ItsMrULPBot.edit_message(
+        await ULPHunter.edit_message(
             chat_id,
             msg_id,
             "**Cleaning Up Processed Files...📥**",
@@ -265,7 +265,7 @@ async def clean_action_cb(event):
         )
         files = await loop.run_in_executor(None, _dl_files)
         if not files:
-            await ItsMrULPBot.edit_message(
+            await ULPHunter.edit_message(
                 chat_id,
                 msg_id,
                 "**Sorry Files To Clean Not Found ❌**",
@@ -291,6 +291,6 @@ async def clean_action_cb(event):
             if failed == 0
             else "**❌ Failed To Clean Up The Files**"
         )
-        await ItsMrULPBot.edit_message(
+        await ULPHunter.edit_message(
             chat_id, msg_id, result, parse_mode="markdown", buttons=None
         )

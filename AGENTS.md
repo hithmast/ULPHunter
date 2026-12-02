@@ -1,4 +1,4 @@
-# ItsMrULPBot AGENTS.md
+# ULPHunter AGENTS.md
 
 Compact guidance for future OpenCode sessions working in this repo.
 
@@ -54,7 +54,7 @@ All commands use prefix characters from `config.COMMAND_PREFIXES` = `['/', '!', 
 
 - **`new_task` decorator** (`helpers/utils.py:7`): Wraps handler functions to log unhandled exceptions via `LOGGER.error`. Always use `@new_task` on event handlers - the wrapped function must accept `(event, bot=None)`.
 
-- **Lazy client import** (`helpers/botutils.py`): `_get_client()` imports `bot` inside the function. `bot.py` imports `helpers`, so a module-level `from bot import ItsMrULPBot` creates a circular import (`import bot` alone would fail).
+- **Lazy client import** (`helpers/botutils.py`): `_get_client()` imports `bot` inside the function. `bot.py` imports `helpers`, so a module-level `from bot import ULPHunter` creates a circular import (`import bot` alone would fail).
 
 - **`_AUTHORIZED_IDS`** check: `/add`, `/files`, `/clean` (and `/cmb` when `COMBO_REQUIRE_AUTH` is on) verify `user_id in {config.OWNER_ID, config.ADMIN_ID}`. Unauthorized users get a silent return (no error sent).
 
@@ -72,13 +72,13 @@ All commands use prefix characters from `config.COMMAND_PREFIXES` = `['/', '!', 
 
 1. `main.py:main()` -> `ensure_directories()` -> `run_bot()` -> `start_bot()` -> `load_handlers()`
 2. `load_handlers()` iterates `core/` and `modules/` glob `*.py` files (excluding `__init__.py`) and imports them dynamically.
-3. Each module registers Telethon event handlers (`@ItsMrULPBot.on(events.NewMessage(...))`) with command regex patterns.
+3. Each module registers Telethon event handlers (`@ULPHunter.on(events.NewMessage(...))`) with command regex patterns.
 4. Events fire in the Telegram client -> handler executes -> may call `send_message`, `edit_message`, `send_file`, etc.
 5. Search handlers invoke `utils.engine.invoke_search_engine(rg_arguments)` which spawns `rg` as a subprocess.
 
 ## Deployment
 
-- VPS path used so far: `~/ItsMrULPBot` on `ec2-user` (Amazon Linux 2023, aarch64).
+- VPS path used so far: `~/ULPHunter` on `ec2-user` (Amazon Linux 2023, aarch64).
 - Runtime: `python3.11 -m venv .venv` + `pip install -r requirements.txt`; `rg` installed to `/usr/local/bin/rg`.
 - Start: `setsid nohup .venv/bin/python main.py > bot.log 2>&1 < /dev/null &`.
 - Python 3.11 is required by `pyproject.toml` (`requires-python = ">=3.9"`, tested on 3.11).
@@ -87,7 +87,7 @@ All commands use prefix characters from `config.COMMAND_PREFIXES` = `['/', '!', 
 
 - **FloodWait errors**: Telethon raises `FloodWaitError` which `botutils.send_message`/`edit_message` catch and log, returning `None`. Callers must check return values.
 - **`edit_message` return**: Can return `None` if message was not modified or ID invalid. Downstream code often assumes a message object exists - verify before chaining.
-- **`send_file` file path**: Many handlers pass a file path string; `send_file` in `botutils` forwards it to `ItsMrULPBot.send_file`. Ensure the file actually exists on disk.
+- **`send_file` file path**: Many handlers pass a file path string; `send_file` in `botutils` forwards it to `ULPHunter.send_file`. Ensure the file actually exists on disk.
 - **Thread pool**: `THREAD_POOL = ThreadPoolExecutor(max_workers=max(8, (os.cpu_count() or 4) * 2))` in `utils/engine.py`. Long-running CPU work (dedup, reformat) runs in this pool via `run_in_executor`. Do not block the event loop with sync I/O in handlers.
 - **`data/` must exist**: `collect_datastore_paths` returns `[]` if the directory doesn't exist. If the bot was run without data files, search commands will report "Database Empty".
 - **`/add` flow**: User sends `/add N`, bot expects `N` `.txt` documents in the same chat. After collecting `N` files, they are downloaded to `data/` with sanitized names (non-alphanumeric -> `_`).

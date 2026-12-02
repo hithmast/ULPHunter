@@ -7,7 +7,7 @@ from typing import Dict, Optional
 from telethon import events
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import (
     LOGGER,
     SmartButtons,
@@ -78,7 +78,7 @@ def _build_channel_button():
     return build_source_markup()
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=_cmb_pattern))
+@ULPHunter.on(events.NewMessage(pattern=_cmb_pattern))
 @new_task
 async def cmb_handler(event, bot):
     keyword = get_args_str(event).strip()
@@ -111,7 +111,7 @@ async def cmb_handler(event, bot):
     )
 
 
-@ItsMrULPBot.on(events.CallbackQuery(data=re.compile(rb"^cmbfmt:")))
+@ULPHunter.on(events.CallbackQuery(data=re.compile(rb"^cmbfmt:")))
 async def cmb_format_cb(event):
     chat_id = event.chat_id
     # The session must be validated *before* the activity timestamp is

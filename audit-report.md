@@ -1,4 +1,4 @@
-# ItsMrULPBot Code Audit Report
+# ULPHunter Code Audit Report
 
 > **Status note (2026-12-02):** This is the original deep-dive audit of the
 > upstream code base. Every P0/P1 item in it has since been fixed and the
@@ -7,7 +7,7 @@
 > results. Run `python scripts/healthcheck.py` to re-validate the checkout.
 
 ## Executive Summary
-Audit of performance, memory integrity, bandwidth efficiency, and duplication across the ItsMrULPBot Telegram bot codebase.
+Audit of performance, memory integrity, bandwidth efficiency, and duplication across the ULPHunter Telegram bot codebase.
 
 ---
 
@@ -223,7 +223,7 @@ These are in different modules but do the same thing. **Impact**: Double mainten
 1. User sends `/add N` 
 2. Handler stores session: `_add_sessions[chat_id] = {"expected": amount, "received": [], "owner_id": sender.id}`
 3. Bot prompts: "Send The N Database Files Now"
-4. Handler listens for ALL new messages in that chat (`@ItsMrULPBot.on(events.NewMessage())`)
+4. Handler listens for ALL new messages in that chat (`@ULPHunter.on(events.NewMessage())`)
 5. For each message: checks if it's a document with `.txt` extension
 6. Appends to `session["received"]`
 7. When `len(received) >= expected`: downloads all files to `data/`, clears session

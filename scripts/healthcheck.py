@@ -1,4 +1,4 @@
-"""Self-test for ItsMrULPBot.
+"""Self-test for ULPHunter.
 
 Run it from the project root:
 
@@ -203,7 +203,7 @@ def check_search_pipeline():
 
 
 def main():
-    print("ItsMrULPBot health check")
+    print("ULPHunter health check")
     print(f"project root: {ROOT}")
     print("-" * 52)
     check_config()

@@ -1,4 +1,4 @@
-"""Handler self-test for ItsMrULPBot.
+"""Handler self-test for ULPHunter.
 
 Exercises every command handler against a fake Telegram client, so the full
 command flow (authorisation, session state, ripgrep pipeline, file delivery,
@@ -58,7 +58,7 @@ def ensure_ripgrep_on_path():
 
 
 if "--in-place" not in sys.argv:
-    sandbox = Path(tempfile.mkdtemp(prefix="ulp-selftest-")) / "ItsMrULPBot"
+    sandbox = Path(tempfile.mkdtemp(prefix="ulp-selftest-")) / "ULPHunter"
     shutil.copytree(
         ROOT,
         sandbox,
@@ -276,8 +276,8 @@ class FakeCallback:
 
 def install_fake_client():
     fake = FakeClient()
-    bot.ItsMrULPBot = fake
-    clean_module.ItsMrULPBot = fake
+    bot.ULPHunter = fake
+    clean_module.ULPHunter = fake
     return fake
 
 
@@ -477,7 +477,7 @@ async def test_session_expiry(fake):
 
 
 async def main():
-    print("ItsMrULPBot handler self-test")
+    print("ULPHunter handler self-test")
     print(f"project root: {ROOT}")
     rg = ensure_ripgrep_on_path()
     print(f"ripgrep: {rg or 'NOT FOUND - search tests will fail'}")

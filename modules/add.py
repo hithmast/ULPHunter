@@ -7,7 +7,7 @@ from typing import Dict, List
 from telethon import events
 
 import config
-from bot import ItsMrULPBot
+from bot import ULPHunter
 from helpers import LOGGER, edit_message, new_task, send_message
 from helpers.botutils import get_args_str
 
@@ -47,7 +47,7 @@ def _is_authorized(user_id: int) -> bool:
     return user_id in _AUTHORIZED_IDS
 
 
-@ItsMrULPBot.on(events.NewMessage(pattern=add_pattern))
+@ULPHunter.on(events.NewMessage(pattern=add_pattern))
 @new_task
 async def add_command_handler(event, bot):
     sender = await event.get_sender()
@@ -78,7 +78,7 @@ async def add_command_handler(event, bot):
     await send_message(chat_id, f"**Send The {amount} Database Files Now**")
 
 
-@ItsMrULPBot.on(events.NewMessage())
+@ULPHunter.on(events.NewMessage())
 @new_task
 async def add_file_receiver(event, bot):
     chat_id = event.chat_id

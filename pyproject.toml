@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ItsMrULPBot"
+name = "ULPHunter"
 version = "1.0.0"
 description = "A powerful async Telegram bot for searching, extracting and processing ULP databases"
 readme = "README.md"
@@ -47,13 +47,13 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/hithmast"
-Repository = "https://github.com/hithmast/ItsMrULPBot"
-Documentation = "https://github.com/hithmast/ItsMrULPBot#readme"
-"Bug Tracker" = "https://github.com/hithmast/ItsMrULPBot/issues"
+Repository = "https://github.com/hithmast/ULPHunter"
+Documentation = "https://github.com/hithmast/ULPHunter#readme"
+"Bug Tracker" = "https://github.com/hithmast/ULPHunter/issues"
 "Updates Channel" = "https://t.me/LegioNLeakeRs"
 
 [project.scripts]
-ItsMrULPBot = "main:main"
+ULPHunter = "main:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
