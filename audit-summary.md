@@ -2,7 +2,17 @@
 
 **Owner / creator:** [hithmast](https://github.com/hithmast) (Ali Emara)
 **Upstream base:** [abirxdhack/ItsMrULPBot](https://github.com/abirxdhack/ItsMrULPBot) (MIT)
-**Status:** re-branded, hardened, deployed and verified on the VPS (`ec2-user@44.233.153.144`).
+**Status:** re-branded, hardened, renamed to **ULPHunter**, deployed and verified on the VPS (`ec2-user@44.233.153.144`).
+
+### Naming
+
+| Layer | Value |
+|---|---|
+| Project / package | `ULPHunter` (`config.PROJECT_NAME`, `pyproject.toml`) |
+| GitHub repository | https://github.com/hithmast/ULPHunter |
+| Telegram display name | `ULPHunter` (Bot API `setMyName`) |
+| Telegram @username | still `@lololololalalalalaulpbot` — a username change must be made through @BotFather (`/setusername`) |
+| VPS directory | `~/ULPHunter` |
 
 ---
 
@@ -15,7 +25,7 @@
 | `BOT_TOKEN` | set in `config.py` (git-ignored) |
 | `OWNER_ID` | `5202910246` |
 | `ADMIN_ID` | `5202910246` |
-| Bot identity | `@lololololalalalalaulpbot` (name `TGULP`) |
+| Bot identity | `@lololololalalalalaulpbot` (display name `ULPHunter`) |
 | `UPDATE_CHANNEL_URL` | `t.me/LegioNLeakeRs` |
 
 `config.py` now reads every value from the environment first, so the repository
